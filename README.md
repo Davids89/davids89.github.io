@@ -13,7 +13,12 @@ npm run dev     # http://localhost:8080, rebuilds on save
 
 ## Add a post
 
-Posts arrive with T5. The plan: add `src/posts/<slug>.md` with frontmatter `title`, `date`, `tags`, `description` (and `draft: true` to hide it), then push to `main`.
+1. `npm run new-post "Post title"` creates `src/posts/<slug>.md` with frontmatter (`title`, today's `date`, `tags`, `description`) and `draft: true`. It refuses to overwrite an existing file.
+2. Write the body in Markdown. Use `##` headings (a table of contents appears with 2 or more) and fenced code blocks with a language (` ```js `), which are highlighted at build time.
+3. Fill in `tags` and `description`, then delete the `draft: true` line to publish. `title` and `date` are required: the build fails naming the file if either is missing.
+4. Push to `main`.
+
+Drafts show up in `npm run dev` but are never built by `npm run build`, so they never ship.
 
 ## Deploy
 

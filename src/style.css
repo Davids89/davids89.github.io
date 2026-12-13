@@ -77,5 +77,8 @@ blockquote{margin:0 0 1.2rem;padding-left:1rem;border-left:3px solid var(--acc);
 .pn a{display:block;text-decoration:none;color:var(--fg)}
 .pn small{display:block;font:.78rem var(--mono);color:var(--mut)}
 .pn span{color:var(--acc);text-decoration:underline;text-underline-offset:.2em}
-@media(min-width:40rem){h1{font-size:3rem}.proj{grid-template-columns:1fr 1fr}.pn{grid-template-columns:1fr 1fr}.pn a:last-child{text-align:right}}
+@media(min-width:40rem){h1{font-size:3rem}.proj{grid-template-columns:1fr 1fr}.pn{grid-template-columns:1fr 1fr}.pn a[rel=next]{grid-column:2;text-align:right}}
+/* Prism tokens, existing colours only */
+.token.comment,.token.punctuation{color:var(--mut)}
+.token.keyword,.token.atrule,.token.selector,.token.important,.token.boolean,.token.builtin{color:var(--acc)}
 .edu{font-size:.85rem;color:var(--mut)}
