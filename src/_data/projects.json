@@ -1,0 +1,72 @@
+[
+  {
+    "name": "Solo Hevy",
+    "problem": "A gym logbook without free-plan limits on routines, custom exercises or history.",
+    "part": "Designed and built alone. An offline-first PWA with no backend: data stays in IndexedDB on the phone, JSON backup/restore covers data loss, each exercise can carry my own photo, and GitHub Actions runs the tests and deploys to GitHub Pages.",
+    "state": "Personal project for my own use on one iPhone. Started in December 2026, still in progress (v0.1).",
+    "stack": [
+      "TypeScript",
+      "Preact",
+      "Vite",
+      "PWA",
+      "IndexedDB",
+      "GitHub Actions"
+    ],
+    "links": [
+      {
+        "text": "Source",
+        "href": "https://github.com/Davids89/solo_hevy"
+      },
+      {
+        "text": "Live",
+        "href": "https://davids89.github.io/solo_hevy/"
+      }
+    ]
+  },
+  {
+    "name": "Subtrack",
+    "problem": "Keeping track of subscriptions: what you pay, when each one renews, and which ones you share.",
+    "part": "Set up a pnpm/Turborepo monorepo with an Express + Prisma + Postgres API, an Expo mobile app, shared Zod types, a typed API client and a small accessible React Native design system documented in Storybook. Built register/login end to end, CI and Docker.",
+    "state": "Personal side project, pre-MVP: auth and the home screen work; the subscription features are not built yet.",
+    "stack": [
+      "TypeScript",
+      "Node.js",
+      "Express",
+      "Prisma",
+      "PostgreSQL",
+      "React Native",
+      "Expo",
+      "Zod",
+      "Storybook",
+      "Docker"
+    ],
+    "links": [
+      {
+        "text": "Source",
+        "href": "https://github.com/Davids89/mysubs"
+      },
+      {
+        "text": "Storybook",
+        "href": "https://davids89.github.io/mysubs/"
+      }
+    ]
+  },
+  {
+    "name": "AI News Hub",
+    "problem": "Seeing how many independent Spanish media groups report each story, and what fact-checkers say, without the site judging what is true.",
+    "part": "Built alone. It reads 8 Spanish and international outlets, groups articles about the same event, and labels each story by how many distinct ownership groups publish it. It shows the latest verdicts from Maldita.es, Newtral and EFE Verifica word for word, and a public page explains the method and its limits.",
+    "state": "Personal project, live on Vercel, covering Spanish media. It started as an idea to collect AI news and became a general-news tool; it does not use AI.",
+    "stack": [
+      "Next.js",
+      "React",
+      "Vercel"
+    ],
+    "links": [
+      {
+        "text": "Live site",
+        "href": "https://ai-news-hub-bay.vercel.app/"
+      }
+    ],
+    "note": "(Spanish; source code is private)"
+  }
+]

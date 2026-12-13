@@ -78,3 +78,4 @@ blockquote{margin:0 0 1.2rem;padding-left:1rem;border-left:3px solid var(--acc);
 .pn small{display:block;font:.78rem var(--mono);color:var(--mut)}
 .pn span{color:var(--acc);text-decoration:underline;text-underline-offset:.2em}
 @media(min-width:40rem){h1{font-size:3rem}.proj{grid-template-columns:1fr 1fr}.pn{grid-template-columns:1fr 1fr}.pn a:last-child{text-align:right}}
+.edu{font-size:.85rem;color:var(--mut)}

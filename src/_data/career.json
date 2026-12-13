@@ -1,0 +1,86 @@
+[
+  {
+    "v": "v3.0",
+    "title": "Senior Software Engineer, Flywire",
+    "datetime": "2021-12",
+    "when": "2021-12 → present · remote",
+    "impact": [
+      "Backend work on a global payments platform, in a fully remote international team: Ruby and Sinatra microservices, with ReactJS and htmx on the front.",
+      "DDD to set service boundaries and keep domain logic apart from infrastructure; TDD as the default (RSpec, Cucumber).",
+      "Code review, mentoring, and scoping with product from the PRD onward. Services traced and monitored with OpenTelemetry, Honeycomb, Sentry and Sumo Logic."
+    ],
+    "stack": [
+      "Ruby",
+      "Sinatra",
+      "Rails",
+      "ReactJS",
+      "PostgreSQL",
+      "AWS",
+      "OpenTelemetry"
+    ]
+  },
+  {
+    "v": "v2.0",
+    "title": "Software Engineer, NoSoloSoftware Network",
+    "datetime": "2018-09",
+    "when": "2018-09 → 2021-11 · Córdoba",
+    "impact": [
+      "Web apps in Ruby on Rails and Vue.js, plus hybrid mobile apps with Ionic and Vue.",
+      "Testing with RSpec, Capybara, Cypress and Appium; company style guides for consistent code.",
+      "Worked in Scrum."
+    ],
+    "stack": [
+      "Rails",
+      "Vue.js",
+      "Ionic",
+      "RSpec",
+      "Cypress"
+    ]
+  },
+  {
+    "v": "v1.1",
+    "title": "Software Engineer, Midel",
+    "datetime": "2018-01",
+    "when": "2018-01 → 2018-05 · Córdoba",
+    "impact": [
+      "Full-stack app: native mobile (Java/Kotlin, Swift), Node.js backend and an AngularJS admin panel.",
+      "Unit tests with Mockito; payments with Redsys."
+    ],
+    "stack": [
+      "Kotlin",
+      "Swift",
+      "Node.js",
+      "AngularJS"
+    ]
+  },
+  {
+    "v": "v1.0",
+    "title": "Android & iOS Developer, Signlab",
+    "datetime": "2017-02",
+    "when": "2017-02 → 2018-01 · Córdoba",
+    "impact": [
+      "Native Android and iOS apps on MVP architecture, talking to REST APIs (Retrofit, Alamofire).",
+      "Payment gateways, and some Ruby on Rails."
+    ],
+    "stack": [
+      "Android",
+      "iOS",
+      "Retrofit",
+      "Alamofire"
+    ]
+  },
+  {
+    "v": "v0.x",
+    "title": "Early career, frontend and full-stack JavaScript",
+    "datetime": "2015-04",
+    "when": "2015-04 → 2016-09",
+    "impact": [
+      "JoinUp, Vector ITC, beengin and Piggate: hybrid Ionic/AngularJS apps, AngularJS frontends and a MEAN full-stack project."
+    ],
+    "stack": [
+      "AngularJS",
+      "Ionic",
+      "MEAN"
+    ]
+  }
+]

@@ -1,0 +1,32 @@
+---
+title: David Luque — Senior Software Engineer
+layout: base.njk
+---
+<p class="prompt"><b>$</b> whoami<span class="cursor" aria-hidden="true"></span></p>
+<h1>David Luque</h1>
+<p class="lead">Senior software engineer. I build payment backends that don't page anyone at 3am.</p>
+<p>10+ years of Ruby, Rails and Sinatra. 4+ of them in payments at Flywire, in a fully remote international team, doing DDD and TDD. After these years I've worked in corners of the domain that fewer people have touched, so teammates sometimes ask me to help when something odd shows up or needs digging into. Claude Code is now central to my day-to-day work.</p>
+<ul class="badges" aria-label="At a glance">
+<li class="badge"><span>experience</span><span>10+ years</span></li>
+<li class="badge"><span>location</span><span>Córdoba, ES · remote</span></li>
+<li class="badge"><span>stack</span><span>Ruby · Rails · Sinatra · React</span></li>
+<li class="badge"><span>domain</span><span>payments</span></li>
+<li class="badge"><span>lang</span><span>es (native) · en (pro)</span></li></ul>
+
+<h2 id="career"><span class="mono">$ git log --oneline career</span>CHANGELOG</h2>
+<ol class="log">
+{%- for j in career %}
+<li><h3><span class="v">{{ j.v }}</span>{{ j.title }}</h3><time datetime="{{ j.datetime }}">{{ j.when }}</time>
+<ul class="impact">{% for i in j.impact %}<li>{{ i }}</li>{% endfor %}</ul>
+<ul class="stack">{% for s in j.stack %}<li>{{ s }}</li>{% endfor %}</ul></li>
+{%- endfor %}
+</ol>
+<p class="mono edu">edu: Computer Engineering, Universidad de Córdoba (2011-2015) · certs: AI Specialist (LangChain, OpenAI API, TensorFlow), MongoDB for Developers, CCNA 1</p>
+
+<h2 id="projects"><span class="mono">$ ls projects/</span>Featured projects</h2>
+<ul class="proj">
+{%- for p in projects %}
+<li><h3>{{ p.name }}</h3><dl><dt>Problem</dt><dd>{{ p.problem }}</dd><dt>My part</dt><dd>{{ p.part }}</dd><dt>State</dt><dd>{{ p.state }}</dd></dl>
+<ul class="stack">{% for s in p.stack %}<li>{{ s }}</li>{% endfor %}</ul><p>{% for l in p.links %}{% if not loop.first %} · {% endif %}<a href="{{ l.href }}">{{ l.text }}</a>{% endfor %}{% if p.note %} {{ p.note }}{% endif %}</p></li>
+{%- endfor %}
+</ul>
