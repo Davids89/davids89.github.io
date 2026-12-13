@@ -1,0 +1,60 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>David Luque — Senior Software Engineer</title><link rel="stylesheet" href="style.css"><script>try{var t=localStorage.getItem("t");t&&(document.documentElement.dataset.theme=t)}catch(e){}</script></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap"><nav aria-label="Main"><ul>
+<li><a href="index.html" aria-current="page">~/david</a></li><li><a href="index.html#career">career</a></li><li><a href="index.html#projects">projects</a></li><li><a href="index.html#posts">blog</a></li><li><a href="#">/now</a></li><li><a href="#">/uses</a></li></ul></nav>
+<button id="th" type="button" aria-label="Toggle light/dark theme">◐ theme</button></div></header>
+<main id="main" class="wrap">
+<p class="prompt"><b>$</b> whoami<span class="cursor" aria-hidden="true"></span></p>
+<h1>David Luque</h1>
+<p class="lead">Senior software engineer. I build payment backends that don't page anyone at 3am.</p>
+<p>10+ years of Ruby, Rails and Sinatra. 4+ of them in payments at Flywire, in a fully remote international team, doing DDD and TDD. After these years I've worked in corners of the domain that fewer people have touched, so teammates sometimes ask me to help when something odd shows up or needs digging into. Claude Code is now central to my day-to-day work.</p>
+<ul class="badges" aria-label="At a glance">
+<li class="badge"><span>experience</span><span>10+ years</span></li>
+<li class="badge"><span>location</span><span>Córdoba, ES · remote</span></li>
+<li class="badge"><span>stack</span><span>Ruby · Rails · Sinatra · React</span></li>
+<li class="badge"><span>domain</span><span>payments</span></li>
+<li class="badge"><span>lang</span><span>es (native) · en (pro)</span></li></ul>
+<ul class="links"><li><a href="#">/now</a></li><li><a href="#">/uses</a></li><li><a href="#">CV.pdf</a></li><li><a href="#">rss.xml</a></li></ul>
+
+<h2 id="career"><span class="mono">$ git log --oneline career</span>CHANGELOG</h2>
+<ol class="log">
+<li><h3><span class="v">v3.0</span>Senior Software Engineer, Flywire</h3><time datetime="2021-12">2021-12 → present · remote</time>
+<ul class="impact"><li>Backend work on a global payments platform, in a fully remote international team: Ruby and Sinatra microservices, with ReactJS and htmx on the front.</li><li>DDD to set service boundaries and keep domain logic apart from infrastructure; TDD as the default (RSpec, Cucumber).</li><li>Code review, mentoring, and scoping with product from the PRD onward. Services traced and monitored with OpenTelemetry, Honeycomb, Sentry and Sumo Logic.</li></ul>
+<ul class="stack"><li>Ruby</li><li>Sinatra</li><li>Rails</li><li>ReactJS</li><li>PostgreSQL</li><li>AWS</li><li>OpenTelemetry</li></ul></li>
+<li><h3><span class="v">v2.0</span>Software Engineer, NoSoloSoftware Network</h3><time datetime="2018-09">2018-09 → 2021-11 · Córdoba</time>
+<ul class="impact"><li>Web apps in Ruby on Rails and Vue.js, plus hybrid mobile apps with Ionic and Vue.</li><li>Testing with RSpec, Capybara, Cypress and Appium; company style guides for consistent code.</li><li>Worked in Scrum.</li></ul>
+<ul class="stack"><li>Rails</li><li>Vue.js</li><li>Ionic</li><li>RSpec</li><li>Cypress</li></ul></li>
+<li><h3><span class="v">v1.1</span>Software Engineer, Midel</h3><time datetime="2018-01">2018-01 → 2018-05 · Córdoba</time>
+<ul class="impact"><li>Full-stack app: native mobile (Java/Kotlin, Swift), Node.js backend and an AngularJS admin panel.</li><li>Unit tests with Mockito; payments with Redsys.</li></ul>
+<ul class="stack"><li>Kotlin</li><li>Swift</li><li>Node.js</li><li>AngularJS</li></ul></li>
+<li><h3><span class="v">v1.0</span>Android &amp; iOS Developer, Signlab</h3><time datetime="2017-02">2017-02 → 2018-01 · Córdoba</time>
+<ul class="impact"><li>Native Android and iOS apps on MVP architecture, talking to REST APIs (Retrofit, Alamofire).</li><li>Payment gateways, and some Ruby on Rails.</li></ul>
+<ul class="stack"><li>Android</li><li>iOS</li><li>Retrofit</li><li>Alamofire</li></ul></li>
+<li><h3><span class="v">v0.x</span>Early career, frontend and full-stack JavaScript</h3><time datetime="2015-04">2015-04 → 2016-09</time>
+<ul class="impact"><li>JoinUp, Vector ITC, beengin and Piggate: hybrid Ionic/AngularJS apps, AngularJS frontends and a MEAN full-stack project.</li></ul>
+<ul class="stack"><li>AngularJS</li><li>Ionic</li><li>MEAN</li></ul></li>
+</ol>
+<p class="mono" style="font-size:.85rem;color:var(--mut)">edu: Computer Engineering, Universidad de Córdoba (2011-2015) · certs: AI Specialist (LangChain, OpenAI API, TensorFlow), MongoDB for Developers, CCNA 1</p>
+
+<h2 id="projects"><span class="mono">$ ls projects/</span>Featured projects</h2>
+<ul class="proj">
+<li><h3>Solo Hevy</h3><dl><dt>Problem</dt><dd>A gym logbook without free-plan limits on routines, custom exercises or history.</dd><dt>My part</dt><dd>Designed and built alone. An offline-first PWA with no backend: data stays in IndexedDB on the phone, JSON backup/restore covers data loss, each exercise can carry my own photo, and GitHub Actions runs the tests and deploys to GitHub Pages.</dd><dt>State</dt><dd>Personal project for my own use on one iPhone. Started in December 2026, still in progress (v0.1).</dd></dl>
+<ul class="stack"><li>TypeScript</li><li>Preact</li><li>Vite</li><li>PWA</li><li>IndexedDB</li><li>GitHub Actions</li></ul><p><a href="https://github.com/Davids89/solo_hevy">Source</a> · <a href="https://davids89.github.io/solo_hevy/">Live</a></p></li>
+<li><h3>Subtrack</h3><dl><dt>Problem</dt><dd>Keeping track of subscriptions: what you pay, when each one renews, and which ones you share.</dd><dt>My part</dt><dd>Set up a pnpm/Turborepo monorepo with an Express + Prisma + Postgres API, an Expo mobile app, shared Zod types, a typed API client and a small accessible React Native design system documented in Storybook. Built register/login end to end, CI and Docker.</dd><dt>State</dt><dd>Personal side project, pre-MVP: auth and the home screen work; the subscription features are not built yet.</dd></dl>
+<ul class="stack"><li>TypeScript</li><li>Node.js</li><li>Express</li><li>Prisma</li><li>PostgreSQL</li><li>React Native</li><li>Expo</li><li>Zod</li><li>Storybook</li><li>Docker</li></ul><p><a href="https://github.com/Davids89/mysubs">Source</a> · <a href="https://davids89.github.io/mysubs/">Storybook</a></p></li>
+<li><h3>AI News Hub</h3><dl><dt>Problem</dt><dd>Seeing how many independent Spanish media groups report each story, and what fact-checkers say, without the site judging what is true.</dd><dt>My part</dt><dd>Built alone. It reads 8 Spanish and international outlets, groups articles about the same event, and labels each story by how many distinct ownership groups publish it. It shows the latest verdicts from Maldita.es, Newtral and EFE Verifica word for word, and a public page explains the method and its limits.</dd><dt>State</dt><dd>Personal project, live on Vercel, covering Spanish media. It started as an idea to collect AI news and became a general-news tool; it does not use AI.</dd></dl>
+<ul class="stack"><li>Next.js</li><li>React</li><li>Vercel</li></ul><p><a href="https://ai-news-hub-bay.vercel.app/">Live site</a> (Spanish; source code is private)</p></li>
+</ul>
+
+<h2 id="posts"><span class="mono">$ ls -lt posts/</span>Latest posts</h2>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Latest posts"><table class="ls">
+<thead><tr><th scope="col">date</th><th scope="col">title</th><th scope="col">tags</th><th scope="col">read</th></tr></thead><tbody>
+<tr><td><time datetime="2026-11-28">2026-11-28</time></td><td><a href="post.html">Postgres advisory locks: a field guide</a></td><td><span class="tag">postgres</span><span class="tag">locks</span></td><td>8 min</td></tr>
+<tr><td><time datetime="2026-10-04">2026-10-04</time></td><td><a href="#">Why I stopped mocking the database</a></td><td><span class="tag">testing</span></td><td>6 min</td></tr>
+<tr><td><time datetime="2026-08-19">2026-08-19</time></td><td><a href="#">Notes from a 40-service migration</a></td><td><span class="tag">ops</span><span class="tag">career</span></td><td>11 min</td></tr>
+<tr><td><time datetime="2026-06-02">2026-06-02</time></td><td><a href="#">A tiny feature-flag service in Go</a></td><td><span class="tag">go</span></td><td>5 min</td></tr></tbody></table></div>
+</main>
+<footer class="site"><div class="wrap"><pre>LICENSE: WTFPL-ish. Copy my code, blame yourself.
+No warranty. Works on my machine. (The posts are still placeholder data.)</pre>
+<p>© 2026 David Luque · <a href="mailto:daviluqui@gmail.com">Email</a> · <a href="https://linkedin.com/in/davidluquequintana">LinkedIn</a> · <a href="#">RSS</a> · <a href="#">GitHub</a></p></div></footer>
+<script>document.getElementById("th").onclick=function(){var r=document.documentElement,n=(r.dataset.theme||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"))=="dark"?"light":"dark";r.dataset.theme=n;try{localStorage.setItem("t",n)}catch(e){}}</script></body></html>

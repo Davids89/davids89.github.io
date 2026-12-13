@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>Postgres advisory locks: a field guide — David Luque</title><link rel="stylesheet" href="style.css"><script>try{var t=localStorage.getItem("t");t&&(document.documentElement.dataset.theme=t)}catch(e){}</script></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap"><nav aria-label="Main"><ul>
+<li><a href="index.html">~/david</a></li><li><a href="index.html#career">career</a></li><li><a href="index.html#projects">projects</a></li><li><a href="index.html#posts" aria-current="page">blog</a></li><li><a href="#">/now</a></li><li><a href="#">/uses</a></li></ul></nav>
+<button id="th" type="button" aria-label="Toggle light/dark theme">◐ theme</button></div></header>
+<main id="main" class="post"><article>
+<p class="prompt"><b>$</b> cat posts/advisory-locks.md<span class="cursor" aria-hidden="true"></span></p>
+<h1>Postgres advisory locks: a field guide</h1>
+<pre class="fm" tabindex="0" aria-label="Post metadata"><i>---</i>
+title: Postgres advisory locks: a field guide
+date: <time datetime="2026-11-28">2026-11-28</time>
+tags: [postgres, locks]
+read: 8 min
+<i>---</i></pre>
+<details class="toc" open><summary>Table of contents</summary><nav aria-label="Table of contents"><ol>
+<li><a href="#why">Why advisory locks</a></li><li><a href="#basics">The basics</a></li><li><a href="#pitfalls">Pitfalls</a></li></ol></nav></details>
+<div class="body">
+<p>Placeholder text. Sometimes a row lock is the wrong tool, and you just need to say “only one worker does this at a time”.</p>
+<h2 id="why">Why advisory locks<a class="anchor" href="#why" aria-label="Link to this section">#</a></h2>
+<p>They live in memory, cost almost nothing, and the database enforces them for you. Use <code>pg_try_advisory_lock</code> when you prefer skipping over waiting.</p>
+<blockquote>Locks are held per session, so connection poolers can bite you.</blockquote>
+<h2 id="basics">The basics<a class="anchor" href="#basics" aria-label="Link to this section">#</a></h2>
+<pre tabindex="0"><code>func withLock(ctx context.Context, db *sql.Conn, key int64, fn func() error) error {
+	var ok bool
+	if err := db.QueryRowContext(ctx, "SELECT pg_try_advisory_lock($1)", key).Scan(&ok); err != nil || !ok {
+		return fmt.Errorf("lock %d busy or failed: %w", key, err)
+	}
+	defer db.ExecContext(ctx, "SELECT pg_advisory_unlock($1)", key)
+	return fn()
+}</code></pre>
+<p>Pin one connection for the whole critical section. That is the whole trick.</p>
+<h2 id="pitfalls">Pitfalls<a class="anchor" href="#pitfalls" aria-label="Link to this section">#</a></h2>
+<p>PgBouncer in transaction mode will hand your unlock to a different backend. Use session mode, or switch to <code>pg_advisory_xact_lock</code>.</p>
+</div>
+<nav class="pn" aria-label="Posts"><a href="#" rel="prev"><small>← previous</small><span>Why I stopped mocking the database</span></a><a href="#" rel="next"><small>next →</small><span>(none yet, you are up to date)</span></a></nav>
+<p><a href="index.html#posts">← All posts</a></p>
+</article></main>
+<footer class="site"><div class="wrap"><pre>LICENSE: WTFPL-ish. Copy my code, blame yourself.
+No warranty. Works on my machine. (Post content is placeholder.)</pre>
+<p>© 2026 David Luque · <a href="mailto:daviluqui@gmail.com">Email</a> · <a href="https://linkedin.com/in/davidluquequintana">LinkedIn</a> · <a href="#">RSS</a> · <a href="#">GitHub</a></p></div></footer>
+<script>document.getElementById("th").onclick=function(){var r=document.documentElement,n=(r.dataset.theme||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"))=="dark"?"light":"dark";r.dataset.theme=n;try{localStorage.setItem("t",n)}catch(e){}}</script></body></html>
