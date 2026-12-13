@@ -86,7 +86,7 @@ MVP = T1-T6 (site live with real home content). T7-T10 complete v1. T11 only if 
 ### T5. Markdown posts and the post page
 
 **Why:** the blog half; makes writing a post = adding one Markdown file.
-**Scope:** posts as Markdown files with frontmatter `title`, `date`, `tags`, `description`, optional `draft: true`. Post layout per `mockups/post.html`: `$ cat posts/<slug>.md` prompt, h1, frontmatter `<pre>` block, TOC, body with heading anchors, build-time syntax highlighting, prev/next, "All posts" link. Reading time computed at build. URL: `/posts/<slug>/`. One sample post for development, marked `draft: true` so it never ships. Not in scope: tag pages, comments, search, post images pipeline.
+**Scope:** posts as Markdown files with frontmatter `title`, `date`, `tags`, `description`, optional `draft: true`. Post layout per `mockups/post.html`: `$ cat posts/<slug>.md` prompt, h1, frontmatter `<pre>` block, TOC, body with heading anchors, build-time syntax highlighting, prev/next, "All posts" link. Reading time computed at build. URL: `/posts/<slug>/`. One sample post for development, marked `draft: true` so it never ships. Post generator: `npm run new-post "Post title"`, a small dependency-free Node script that creates `src/posts/<slug>.md` (slug from the title: lowercase, ASCII, hyphens) with frontmatter `title`, `date` (today, YYYY-MM-DD), `tags: []`, `description: ""`, `draft: true`, and a skeleton body with two `## ` headings to fill in; it refuses to overwrite an existing file. The README's "how to add a post" mentions it. Not in scope: tag pages, comments, search, post images pipeline.
 **Acceptance criteria:**
 - [ ] Given a new `.md` file with valid frontmatter, when the site builds, then a page exists at `/posts/<slug>/` matching the mockup structure.
 - [ ] Given `draft: true`, then the post is not built, not listed, not in prev/next or RSS.
@@ -96,6 +96,10 @@ MVP = T1-T6 (site live with real home content). T7-T10 complete v1. T11 only if 
 - [ ] Prev/next link to the chronological neighbours; on the newest/oldest post the missing side shows the mockup's "none yet" text or is omitted (developer picks one, consistently).
 - [ ] Text column max 68ch; serif body; mono only for metadata and code.
 - [ ] A post page with a 1500-word body and 3 code blocks stays within B1; B2-B7 pass.
+- [ ] Given `npm run new-post "Some title"`, then `src/posts/some-title.md` exists with valid frontmatter (`title`, today's `date`, `tags: []`, `description: ""`) and `draft: true`.
+- [ ] Given the same title twice, then the second run exits with an error and the existing file is untouched.
+- [ ] Given the generated file unchanged, when the site builds, then the build passes and the post is not published (draft).
+- [ ] Given a title with accents, spaces and punctuation (e.g. `¿Qué pasa, Node.js?`), then the slug is clean (`que-pasa-node-js`).
 **Dependencies:** T3 (SSG specifics from T1). **Analyst:** only to confirm the highlighter/TOC approach already chosen in T1.
 
 ### T6. Posts table on the home page, with empty state
