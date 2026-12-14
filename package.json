@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "eleventy --serve",
     "build": "eleventy",
+    "check": "node scripts/check.js",
     "new-post": "node scripts/new-post.js"
   },
   "devDependencies": {
