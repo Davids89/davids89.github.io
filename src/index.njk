@@ -30,3 +30,13 @@ layout: base.njk
 <ul class="stack">{% for s in p.stack %}<li>{{ s }}</li>{% endfor %}</ul><p>{% for l in p.links %}{% if not loop.first %} · {% endif %}<a href="{{ l.href }}">{{ l.text }}</a>{% endfor %}{% if p.note %} {{ p.note }}{% endif %}</p></li>
 {%- endfor %}
 </ul>
+
+<h2 id="posts"><span class="mono">$ ls -lt posts/</span>Latest posts</h2>
+{%- set all = collections.posts | reverse %}
+{% if all.length %}<div class="tablewrap" tabindex="0" role="region" aria-label="Latest posts"><table class="ls">
+<thead><tr><th scope="col">date</th><th scope="col">title</th><th scope="col">tags</th><th scope="col">read</th></tr></thead><tbody>
+{%- for p in all %}
+<tr><td><time datetime="{{ p.date | isoDate }}">{{ p.date | isoDate }}</time></td><td><a href="{{ p.url }}">{{ p.data.title }}</a></td><td>{% for t in p.data.tags %}<span class="tag">{{ t }}</span>{% endfor %}</td><td>{{ p.templateContent | readingTime }} min</td></tr>
+{%- endfor %}</tbody></table></div>
+{% else %}<p class="mono empty">total 0</p>
+{% endif %}
