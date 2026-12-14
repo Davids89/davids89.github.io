@@ -1,0 +1,15 @@
+---
+permalink: /rss.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
+<title>{{ site.name }}</title>
+<link>{{ site.url }}/</link>
+<description>Notes on backends, payments and the odd production incident.</description>
+<language>en</language>
+<atom:link href="{{ site.url }}/rss.xml" rel="self" type="application/rss+xml"/>
+{%- for p in collections.posts | reverse %}
+<item><title>{{ p.data.title | escape }}</title><link>{{ site.url }}{{ p.url }}</link><guid isPermaLink="true">{{ site.url }}{{ p.url }}</guid><pubDate>{{ p.date | rfc822 }}</pubDate><description><![CDATA[{{ p.templateContent | absolutize(site.url, p.url) | safe }}]]></description></item>
+{%- endfor %}
+</channel></rss>

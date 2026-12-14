@@ -30,6 +30,10 @@ export default function (eleventyConfig) {
   eleventyConfig.addCollection("posts", (api) => api.getFilteredByGlob("src/posts/*.md"));
 
   eleventyConfig.addFilter("isoDate", (d) => new Date(d).toISOString().slice(0, 10));
+  eleventyConfig.addFilter("rfc822", (d) => new Date(d).toUTCString());
+  // Make root-relative href/src absolute (for the feed).
+  eleventyConfig.addFilter("absolutize", (html, base, url) =>
+    html.replace(/(href|src)="\/(?!\/)/g, `$1="${base}/`).replace(/href="#/g, `href="${base}${url}#`));
   // ponytail: 230 wpm over all text (code included); tune if it feels off.
   eleventyConfig.addFilter("readingTime", (html) => {
     const words = html.replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;

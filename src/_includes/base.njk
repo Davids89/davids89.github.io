@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>{{ title }}{{ titleSuffix }}</title><link rel="stylesheet" href="/style.css"><script>try{var t=localStorage.getItem("t");t&&(document.documentElement.dataset.theme=t)}catch(e){}</script></head><body>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>{{ title }}{{ titleSuffix }}</title><link rel="stylesheet" href="/style.css"><link rel="alternate" type="application/rss+xml" title="{{ site.name }}" href="/rss.xml"><script>try{var t=localStorage.getItem("t");t&&(document.documentElement.dataset.theme=t)}catch(e){}</script></head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap"><nav aria-label="Main"><ul>
 <li><a href="/"{% if page.url == "/" %} aria-current="page"{% endif %}>~/david</a></li><li><a href="/#career">career</a></li><li><a href="/#projects">projects</a></li><li><a href="/#posts">blog</a></li></ul></nav>
@@ -8,5 +8,5 @@
 </main>
 <footer class="site"><div class="wrap"><pre>LICENSE: WTFPL-ish. Copy my code, blame yourself.
 No warranty. Works on my machine.</pre>
-<p>© 2026 David Luque · <a href="mailto:daviluqui@gmail.com">Email</a> · <a href="https://linkedin.com/in/davidluquequintana">LinkedIn</a> · <a href="https://github.com/Davids89">GitHub</a></p></div></footer>
+<p>© 2026 David Luque · <a href="mailto:daviluqui@gmail.com">Email</a> · <a href="https://linkedin.com/in/davidluquequintana">LinkedIn</a> · <a href="https://github.com/Davids89">GitHub</a> · <a href="/rss.xml">RSS</a></p></div></footer>
 <script>document.getElementById("th").onclick=function(){var r=document.documentElement,n=(r.dataset.theme||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"))=="dark"?"light":"dark";r.dataset.theme=n;try{localStorage.setItem("t",n)}catch(e){}}</script></body></html>
